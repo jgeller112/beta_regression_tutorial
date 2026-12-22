@@ -1,7 +1,7 @@
 #need this to set path to nix for some reason
 # Sys.setenv(PATH = paste("/nix/var/nix/profiles/default/bin", Sys.getenv("PATH"), sep=":"))
 
-required_packages = c(
+required_packages <- c(
   "betareg",
   "statmod",
   "tidyverse",

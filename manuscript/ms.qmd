@@ -1198,7 +1198,7 @@ marg_zi_brms |>
   theme(legend.position = "none")
 ```
 
-We can use {marginaleffects} to estimate and plot the posterior difference between the fluent and disfluent conditions (see @fig-zi-plot). In @fig-zi-plot, the posterior distribution for this contrast lies mostly below zero, indicating that a disfluent instructor is associated with a higher probability of zero responses. The estimated reduction is approximately 13%, and the posterior probability of a positive effect is `r round(p_d$pd, 2)` suggesting strong evidence that effect is above zero and the disfluent instruction increases the probability of zero responses.
+We can use {marginaleffects} to estimate and plot the posterior difference between the fluent and disfluent conditions (see @fig-zi-plot). In @fig-zi-plot, the posterior distribution for this contrast lies mostly above zero, indicating that a disfluent instructor is associated with a higher probability of zero responses. The estimated reduction is approximately 13%, and the posterior probability of a positive effect is `r round(p_d$pd, 2)` suggesting strong evidence that effect is above zero and the disfluent instruction increases the probability of zero responses.
 
 ## Zero-One-Inflated Beta (ZOIB) Regression
 
@@ -1238,7 +1238,7 @@ param_grid <- expand_grid(
 )
 
 # Simulate data
-set.seed(666)
+set.seed(123)
 sim_data <- param_grid %>%
   mutate(
     data = pmap(
@@ -1598,7 +1598,6 @@ For the continuous part, `pp_check_ordbeta()` from {ordbetareg} overlays the den
 #| fig-asp: 0.38
 #| fig-cap: Posterior predictive checks for the ordered beta regression model. A. PAV-adjusted calibration plot for responses above 0. B. PAV-adjusted calibration plot for responses of exactly 1. C. Density overlay for the continuous responses. In A and B the points show the observed rate in each condition (sized by the number of observations), the dark line is the PAV calibration curve, the shaded bars are 95% consistency bands (the range of calibration values expected if the model were correct), and the dashed diagonal shows perfect calibration.
 
-set.seed(666) # consistency bands are simulated
 calib <- ppc_calibration_ordbeta(m.phi, "Accuracy")
 
 plots <- pp_check_ordbeta(
@@ -2010,7 +2009,6 @@ ord_beta_avg_jol |>
 #| fig-width: 15
 #| fig-asp: 0.38
 
-set.seed(666) # consistency bands are simulated
 calib_jol <- ppc_calibration_ordbeta(m.phi_jol, "JOL")
 
 plots <- pp_check_ordbeta(
@@ -2184,7 +2182,7 @@ The average marginal effect of fluency on the conditional mean is computed with 
 #| eval: false
 #| echo: true
 
-avg_comparisons(beta_model, variables = "Fluency", dpar = "mu")
+avg_comparisons(beta_model, variables = "Fluency", type = "conditional")
 ```
 
 ```{r}
