@@ -2155,7 +2155,7 @@ We obtain predicted probabilities for each level of fluency with `avg_prediction
 #| eval: false
 #| echo: true
 
-avg_predictions(beta_model, variables = "Fluency", dpar = "mu")
+avg_predictions(beta_model, variables = "Fluency", type = "conditional")
 ```
 
 ```{r}
